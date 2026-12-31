@@ -70,7 +70,7 @@ export default function Home({ onOpenEnquiry }) {
 
             {/* Supporting Text */}
             <p className="text-lg sm:text-xl text-slate-300 font-normal leading-relaxed max-w-2xl">
-              Discover premium flats and properties designed for comfortable modern living. Handcrafted architectures across Anna Nagar, Velachery, OMR, and Chennai's finest addresses.
+              Discover premium plots and apartments in Chennai, Tiruchendur, and surrounding areas. Explore residential plots and thoughtfully designed apartments in prime locations, offering the perfect opportunity for comfortable living and smart investment.
             </p>
 
             {/* Hero CTA Buttons */}

@@ -9,11 +9,13 @@ import {
   getApartmentTypes,
   getListingCountForLocation,
   matchesLocation,
-  normalizeLocation
+  normalizeLocation,
+  matchesSaleStatus
 } from '../data/properties';
 import { companyInfo } from '../data/company';
 import LocationCard from '../components/LocationCard';
 import PropertyGrid from '../components/PropertyGrid';
+import PropertyStatusTabs from '../components/PropertyStatusTabs';
 import SEOHead from '../components/SEOHead';
 
 export default function Apartments({ onOpenEnquiry }) {
@@ -33,6 +35,9 @@ export default function Apartments({ onOpenEnquiry }) {
     return matched || paramValue;
   }, [locationsList]);
 
+  const [selectedStatus, setSelectedStatus] = useState(() =>
+    searchParams.get('status')?.toLowerCase() === 'sold' ? 'sold' : 'active'
+  );
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedLocation, setSelectedLocation] = useState(() =>
     resolveLocationParam(searchParams.get('location'))
@@ -49,11 +54,25 @@ export default function Apartments({ onOpenEnquiry }) {
     const type = searchParams.get('propertyType') || searchParams.get('type');
     const pr = searchParams.get('priceRange');
     const bhk = searchParams.get('bhk');
+    const st = searchParams.get('status')?.toLowerCase();
+    setSelectedStatus(st === 'sold' ? 'sold' : 'active');
     setSelectedLocation(resolveLocationParam(loc));
     if (type !== null) setSelectedType(type);
     if (pr !== null) setPriceRangeIdx(Number(pr) || 0);
     if (bhk !== null) setSelectedBedrooms(bhk);
   }, [searchParams, resolveLocationParam]);
+
+  const handleSelectStatus = (status) => {
+    const nextStatus = status === 'sold' ? 'sold' : 'active';
+    setSelectedStatus(nextStatus);
+    const nextParams = new URLSearchParams(searchParams);
+    if (nextStatus === 'active') {
+      nextParams.delete('status');
+    } else {
+      nextParams.set('status', nextStatus);
+    }
+    setSearchParams(nextParams, { replace: true });
+  };
 
   const handleSelectLocation = (loc) => {
     setSelectedLocation(loc);
@@ -66,10 +85,21 @@ export default function Apartments({ onOpenEnquiry }) {
     setSearchParams(nextParams);
   };
 
+  const activeCount = useMemo(
+    () => apartmentsData.filter((property) => matchesSaleStatus(property, 'active')).length,
+    []
+  );
+  const soldCount = useMemo(
+    () => apartmentsData.filter((property) => matchesSaleStatus(property, 'sold')).length,
+    []
+  );
+
   const filteredApartments = useMemo(() => {
     return apartmentsData
       .filter((property) => {
         if (property.category !== 'apartment') return false;
+
+        if (!matchesSaleStatus(property, selectedStatus)) return false;
 
         if (searchQuery.trim()) {
           const query = searchQuery.toLowerCase();
@@ -105,9 +135,10 @@ export default function Apartments({ onOpenEnquiry }) {
         if (sortBy === 'area-high') return b.area - a.area;
         return (b.featured ? 1 : 0) - (a.featured ? 1 : 0);
       });
-  }, [searchQuery, selectedLocation, selectedType, priceRangeIdx, selectedBedrooms, sortBy]);
+  }, [selectedStatus, searchQuery, selectedLocation, selectedType, priceRangeIdx, selectedBedrooms, sortBy]);
 
   const handleReset = () => {
+    setSelectedStatus('active');
     setSearchQuery('');
     setSelectedLocation('All Locations');
     setSelectedType('All Types');
@@ -118,6 +149,7 @@ export default function Apartments({ onOpenEnquiry }) {
   };
 
   const isFiltered =
+    selectedStatus !== 'active' ||
     searchQuery ||
     selectedLocation !== 'All Locations' ||
     selectedType !== 'All Types' ||
@@ -190,6 +222,14 @@ export default function Apartments({ onOpenEnquiry }) {
 
           {/* Filter Bar Controls */}
           <div className="bg-white rounded-3xl p-6 shadow-md border border-slate-200/80 mb-8 space-y-6">
+
+            {/* Active / Sold Status Toggle */}
+            <PropertyStatusTabs
+              value={selectedStatus}
+              onChange={handleSelectStatus}
+              activeCount={activeCount}
+              soldCount={soldCount}
+            />
 
             {/* Top Row: Search Input & Sort Dropdown */}
             <div className="flex flex-col md:flex-row items-stretch md:items-center justify-between gap-4">
@@ -293,7 +333,7 @@ export default function Apartments({ onOpenEnquiry }) {
             {/* Active Filters Pill Bar & Results Count */}
             <div className="flex flex-wrap items-center justify-between gap-3 pt-2 text-xs">
               <div className="text-slate-600 font-medium">
-                Showing <span className="font-extrabold text-slate-900">{filteredApartments.length}</span> apartments found
+                Showing <span className="font-extrabold text-slate-900">{filteredApartments.length}</span> {selectedStatus} {filteredApartments.length === 1 ? 'apartment' : 'apartments'} found
               </div>
 
               {isFiltered && (
@@ -315,16 +355,32 @@ export default function Apartments({ onOpenEnquiry }) {
               </div>
               <div className="space-y-2 max-w-xl mx-auto">
                 <h2 className="text-2xl font-extrabold text-slate-900">
-                  {selectedLocation !== 'All Locations'
-                    ? `Apartments in ${selectedLocation}`
-                    : 'No Apartments Found'}
+                  {selectedStatus === 'sold'
+                    ? selectedLocation !== 'All Locations'
+                      ? `No Sold Apartments in ${selectedLocation}`
+                      : 'No Sold Properties Found'
+                    : selectedLocation !== 'All Locations'
+                    ? `No Properties Found in ${selectedLocation}`
+                    : 'No Properties Found'}
                 </h2>
                 <p className="text-sm text-slate-600 leading-relaxed">
-                  Currently no properties available in this location. Contact us for upcoming properties.
+                  {selectedStatus === 'sold'
+                    ? 'No sold apartment listings found matching your current filters. Switch to Active to browse available apartments.'
+                    : 'Currently no properties available in this location. Contact us for upcoming properties.'}
                 </p>
               </div>
 
               <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
+                {selectedStatus === 'sold' && (
+                  <button
+                    type="button"
+                    onClick={() => handleSelectStatus('active')}
+                    className="px-6 py-3 rounded-xl font-bold text-sm text-white bg-slate-900 hover:bg-amber-600 shadow-md transition-colors cursor-pointer"
+                  >
+                    View Active Apartments
+                  </button>
+                )}
+
                 <button
                   onClick={() => onOpenEnquiry && onOpenEnquiry(enquirySubject)}
                   className="px-6 py-3 rounded-xl font-bold text-sm text-white bg-amber-600 hover:bg-amber-700 shadow-md shadow-amber-600/20 transition-colors cursor-pointer"

@@ -9,11 +9,13 @@ import {
   getLocationsForCategory,
   getListingCountForLocation,
   matchesLocation,
-  normalizeLocation
+  normalizeLocation,
+  matchesSaleStatus
 } from '../data/properties';
 import { companyInfo } from '../data/company';
 import LocationCard from '../components/LocationCard';
 import PropertyGrid from '../components/PropertyGrid';
+import PropertyStatusTabs from '../components/PropertyStatusTabs';
 import SEOHead from '../components/SEOHead';
 
 export default function Plots({ onOpenEnquiry }) {
@@ -29,6 +31,9 @@ export default function Plots({ onOpenEnquiry }) {
     return matched || paramValue;
   }, [locationsList]);
 
+  const [selectedStatus, setSelectedStatus] = useState(() =>
+    searchParams.get('status')?.toLowerCase() === 'sold' ? 'sold' : 'active'
+  );
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedLocation, setSelectedLocation] = useState(() =>
     resolveLocationParam(searchParams.get('location'))
@@ -41,10 +46,24 @@ export default function Plots({ onOpenEnquiry }) {
     const loc = searchParams.get('location');
     const pr = searchParams.get('priceRange');
     const sr = searchParams.get('sizeRange');
+    const st = searchParams.get('status')?.toLowerCase();
+    setSelectedStatus(st === 'sold' ? 'sold' : 'active');
     setSelectedLocation(resolveLocationParam(loc));
     if (pr !== null) setPriceRangeIdx(Number(pr) || 0);
     if (sr !== null) setPlotSizeIdx(Number(sr) || 0);
   }, [searchParams, resolveLocationParam]);
+
+  const handleSelectStatus = (status) => {
+    const nextStatus = status === 'sold' ? 'sold' : 'active';
+    setSelectedStatus(nextStatus);
+    const nextParams = new URLSearchParams(searchParams);
+    if (nextStatus === 'active') {
+      nextParams.delete('status');
+    } else {
+      nextParams.set('status', nextStatus);
+    }
+    setSearchParams(nextParams, { replace: true });
+  };
 
   const handleSelectLocation = (loc) => {
     setSelectedLocation(loc);
@@ -57,10 +76,21 @@ export default function Plots({ onOpenEnquiry }) {
     setSearchParams(nextParams);
   };
 
+  const activeCount = useMemo(
+    () => plotsData.filter((plot) => matchesSaleStatus(plot, 'active')).length,
+    []
+  );
+  const soldCount = useMemo(
+    () => plotsData.filter((plot) => matchesSaleStatus(plot, 'sold')).length,
+    []
+  );
+
   const filteredPlots = useMemo(() => {
     return plotsData
       .filter((plot) => {
         if (plot.category !== 'plot') return false;
+
+        if (!matchesSaleStatus(plot, selectedStatus)) return false;
 
         if (searchQuery.trim()) {
           const query = searchQuery.toLowerCase();
@@ -94,9 +124,10 @@ export default function Plots({ onOpenEnquiry }) {
         if (sortBy === 'area-high') return (b.plotArea || b.area || 0) - (a.plotArea || a.area || 0);
         return (b.featured ? 1 : 0) - (a.featured ? 1 : 0);
       });
-  }, [searchQuery, selectedLocation, priceRangeIdx, plotSizeIdx, sortBy]);
+  }, [selectedStatus, searchQuery, selectedLocation, priceRangeIdx, plotSizeIdx, sortBy]);
 
   const handleReset = () => {
+    setSelectedStatus('active');
     setSearchQuery('');
     setSelectedLocation('All Locations');
     setPriceRangeIdx(0);
@@ -106,7 +137,11 @@ export default function Plots({ onOpenEnquiry }) {
   };
 
   const isFiltered =
-    searchQuery || selectedLocation !== 'All Locations' || priceRangeIdx !== 0 || plotSizeIdx !== 0;
+    selectedStatus !== 'active' ||
+    searchQuery ||
+    selectedLocation !== 'All Locations' ||
+    priceRangeIdx !== 0 ||
+    plotSizeIdx !== 0;
 
   const whatsappNumber = companyInfo.whatsapp.replace(/[^0-9]/g, '');
   const enquirySubject =
@@ -174,6 +209,14 @@ export default function Plots({ onOpenEnquiry }) {
 
           {/* Filter Bar Controls */}
           <div className="bg-white rounded-3xl p-6 shadow-md border border-slate-200/80 mb-8 space-y-6">
+
+            {/* Active / Sold Status Toggle */}
+            <PropertyStatusTabs
+              value={selectedStatus}
+              onChange={handleSelectStatus}
+              activeCount={activeCount}
+              soldCount={soldCount}
+            />
 
             {/* Top Row: Search Input & Sort Dropdown */}
             <div className="flex flex-col md:flex-row items-stretch md:items-center justify-between gap-4">
@@ -260,7 +303,7 @@ export default function Plots({ onOpenEnquiry }) {
             {/* Active Filters Pill Bar & Results Count */}
             <div className="flex flex-wrap items-center justify-between gap-3 pt-2 text-xs">
               <div className="text-slate-600 font-medium">
-                Showing <span className="font-extrabold text-slate-900">{filteredPlots.length}</span> {filteredPlots.length === 1 ? 'plot' : 'plots'} found
+                Showing <span className="font-extrabold text-slate-900">{filteredPlots.length}</span> {selectedStatus} {filteredPlots.length === 1 ? 'plot' : 'plots'} found
               </div>
 
               {isFiltered && (
@@ -283,16 +326,32 @@ export default function Plots({ onOpenEnquiry }) {
               </div>
               <div className="space-y-2 max-w-xl mx-auto">
                 <h2 className="text-2xl font-extrabold text-slate-900">
-                  {selectedLocation !== 'All Locations'
-                    ? `Plots in ${selectedLocation}`
-                    : 'No Plot Listings Available'}
+                  {selectedStatus === 'sold'
+                    ? selectedLocation !== 'All Locations'
+                      ? `No Sold Plots in ${selectedLocation}`
+                      : 'No Sold Properties Found'
+                    : selectedLocation !== 'All Locations'
+                    ? `No Properties Found in ${selectedLocation}`
+                    : 'No Properties Found'}
                 </h2>
                 <p className="text-sm text-slate-600 leading-relaxed">
-                  Currently no properties available in this location. Contact us for upcoming properties.
+                  {selectedStatus === 'sold'
+                    ? 'No sold plot listings found matching your current filters. Switch to Active to browse available plots.'
+                    : 'Currently no properties available in this location. Contact us for upcoming properties.'}
                 </p>
               </div>
 
               <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
+                {selectedStatus === 'sold' && (
+                  <button
+                    type="button"
+                    onClick={() => handleSelectStatus('active')}
+                    className="px-6 py-3 rounded-xl font-bold text-sm text-white bg-slate-900 hover:bg-amber-600 shadow-md transition-colors cursor-pointer"
+                  >
+                    View Active Plots
+                  </button>
+                )}
+
                 <button
                   onClick={() => onOpenEnquiry && onOpenEnquiry(enquirySubject)}
                   className="px-6 py-3 rounded-xl font-bold text-sm text-white bg-amber-600 hover:bg-amber-700 shadow-md shadow-amber-600/20 transition-colors cursor-pointer"

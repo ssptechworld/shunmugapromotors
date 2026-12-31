@@ -1,3 +1,8 @@
+import Medavakkam1 from "../assets/Medavakkam_1.jpeg";
+import Medavakkam2 from "../assets/Medavakkam_2.jpeg";
+import Medavakkam3 from "../assets/Medavakkam_3.jpeg";
+import Medavakkam4 from "../assets/Medavakkam_4.jpeg";
+
 export const propertiesData = [
   {
     id: "shunmuga-signature-heights",
@@ -8,7 +13,7 @@ export const propertiesData = [
     price: "₹ 1.45 Cr",
     priceNumeric: 14500000,
     priceDisplay: "₹ 1.45 Cr onwards",
-    location: "Anna Nagar",
+    location: "Medavakkam",
     city: "Chennai",
     address: "2nd Avenue, Block Z, Anna Nagar West, Chennai - 600040",
     facing: "East",
@@ -17,16 +22,16 @@ export const propertiesData = [
     area: 1850,
     floor: "4th of 14 Floors",
     propertyType: "3 BHK Flat",
+    status: "active",
     possessionStatus: "Ready to Move",
     reraId: "TN/01/Building/0192/2023",
     featured: true,
     heroImage: "https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?auto=format&fit=crop&w=1200&q=80",
     images: [
-      "https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1600566753376-12c8ab7fb75b?auto=format&fit=crop&w=1200&q=80"
+      Medavakkam1,
+      Medavakkam2,
+      Medavakkam3,
+      Medavakkam4,
     ],
     description: "Shunmuga Signature Heights offers unparalleled luxury in the heart of Anna Nagar. Featuring expansive 3 BHK residences thoughtfully designed for modern families, with premium teak finishes, high-ceiling living spaces, imported Italian marble flooring, and private balcony gardens.",
     amenities: [
@@ -69,7 +74,7 @@ export const propertiesData = [
     price: "₹ 82 Lakhs",
     priceNumeric: 8200000,
     priceDisplay: "₹ 82 Lakhs onwards",
-    location: "OMR",
+    location: "SITHALAPAKKAM",
     city: "Chennai",
     address: "IT Expressway, Perungudi, OMR, Chennai - 600096",
     facing: "North",
@@ -78,6 +83,7 @@ export const propertiesData = [
     area: 1240,
     floor: "2nd of 10 Floors",
     propertyType: "2 BHK Flat",
+    status: "active",
     possessionStatus: "Ready to Move",
     reraId: "TN/01/Building/0241/2023",
     featured: true,
@@ -128,7 +134,7 @@ export const propertiesData = [
     price: "₹ 2.10 Cr",
     priceNumeric: 21000000,
     priceDisplay: "₹ 2.10 Cr onwards",
-    location: "ECR",
+    location: "VALASARAVAKKAM",
     city: "Chennai",
     address: "East Coast Road, Palavakkam, Chennai - 600041",
     facing: "East",
@@ -137,6 +143,7 @@ export const propertiesData = [
     area: 2650,
     floor: "12th of 14 Floors",
     propertyType: "4 BHK Penthouse",
+    status: "active",
     possessionStatus: "New Launch",
     reraId: "TN/01/Building/0388/2024",
     featured: true,
@@ -187,7 +194,7 @@ export const propertiesData = [
     price: "₹ 95 Lakhs",
     priceNumeric: 9500000,
     priceDisplay: "₹ 95 Lakhs onwards",
-    location: "Velachery",
+    location: "AMBATHUR",
     city: "Chennai",
     address: "100 Feet Bypass Road, Velachery, Chennai - 600042",
     facing: "North-East",
@@ -196,6 +203,7 @@ export const propertiesData = [
     area: 1420,
     floor: "3rd of 8 Floors",
     propertyType: "3 BHK Flat",
+    status: "active",
     possessionStatus: "Ready to Move",
     reraId: "TN/01/Building/0155/2023",
     featured: true,
@@ -235,232 +243,7 @@ export const propertiesData = [
       plumbing: "Jaguar Fittings with Dual Flush Tanks"
     }
   },
-  {
-    id: "shunmuga-royal-palms",
-    category: "apartment",
-    title: "Shunmuga Royal Palms",
-    tagline: "Exclusive Heritage Living in T. Nagar",
-    flatNo: "T-502",
-    price: "₹ 1.85 Cr",
-    priceNumeric: 18500000,
-    priceDisplay: "₹ 1.85 Cr onwards",
-    location: "T. Nagar",
-    city: "Chennai",
-    address: "G N Chetty Road, T. Nagar, Chennai - 600017",
-    facing: "East",
-    bedrooms: 3,
-    bathrooms: 3,
-    area: 1980,
-    floor: "5th of 10 Floors",
-    propertyType: "3 BHK Flat",
-    possessionStatus: "Ready to Move",
-    reraId: "TN/01/Building/0410/2023",
-    featured: true,
-    heroImage: "https://images.unsplash.com/photo-1564013799919-ab600027ffc6?auto=format&fit=crop&w=1200&q=80",
-    images: [
-      "https://images.unsplash.com/photo-1564013799919-ab600027ffc6?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1600607687644-c7171b42498b?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&fit=crop&w=1200&q=80"
-    ],
-    description: "Shunmuga Royal Palms brings luxury living to Chennai's premier commercial and cultural center - T. Nagar. Featuring expansive living areas, grand French windows, teak entrance doors, and top-tier acoustic insulation.",
-    amenities: [
-      "24/7 Security with Smart Access Cards",
-      "Terrace Garden & Gazebo",
-      "Fitness Center",
-      "Automated Stilt Parking",
-      "100% Generator Backup",
-      "Rooftop Party Deck",
-      "High Speed OTIS Elevators"
-    ],
-    keyHighlights: [
-      "Located in the heart of T. Nagar Shopping Hub",
-      "Near Pondy Bazaar and Panagal Park",
-      "Premium Teak Doors & Teak Window Frames",
-      "Ready For Immediate Handover"
-    ],
-    nearbyLandmarks: [
-      { name: "Pondy Bazaar", distance: "500 meters" },
-      { name: "Panagal Park", distance: "700 meters" },
-      { name: "Nungambakkam Railway Station", distance: "2.0 km" },
-      { name: "Kauvery Hospital", distance: "2.5 km" }
-    ],
-    specs: {
-      structure: "Earthquake Resistant Framework",
-      flooring: "Premium Import Vitrified Slab Tiles",
-      kitchen: "Polished Granite Worktop with Double Bowl Sink",
-      electrical: "Finolex Wires with Crabtree Modular Switches",
-      plumbing: "TOTO & Kohler Sanitaryware"
-    }
-  },
-  {
-    id: "shunmuga-green-acres",
-    category: "apartment",
-    title: "Shunmuga Green Acres",
-    tagline: "Serene 2 BHK & 3 BHK Homes in Porur",
-    flatNo: "G-102",
-    price: "₹ 68 Lakhs",
-    priceNumeric: 6800000,
-    priceDisplay: "₹ 68 Lakhs onwards",
-    location: "Porur",
-    city: "Chennai",
-    address: "Mount-Poonamallee High Road, Porur, Chennai - 600116",
-    facing: "West",
-    bedrooms: 2,
-    bathrooms: 2,
-    area: 1120,
-    floor: "1st of 5 Floors",
-    propertyType: "2 BHK Flat",
-    possessionStatus: "Under Construction",
-    reraId: "TN/01/Building/0590/2024",
-    featured: true,
-    heroImage: "https://images.unsplash.com/photo-1580587771525-78b9dba3b914?auto=format&fit=crop&w=1200&q=80",
-    images: [
-      "https://images.unsplash.com/photo-1580587771525-78b9dba3b914?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1592595896551-12b371d546d5?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=1200&q=80"
-    ],
-    description: "Shunmuga Green Acres is an eco-friendly residential gated community located strategically in Porur. Surrounded by lush greenery, this development offers serene living close to Ramachandra Medical Center and DLF Cybercity.",
-    amenities: [
-      "Landscaping Park & Jogging Track",
-      "Community Hall",
-      "Solar Lighting in Common Areas",
-      "Children's Play Yard",
-      "24/7 Security & CCTV",
-      "Borewell & Water Softener Plant",
-      "Power Backup for Lifts"
-    ],
-    keyHighlights: [
-      "Proximity to Ramachandra Hospital & DLF IT Park",
-      "Affordable Premium Homes for Young Families",
-      "Possession by Dec 2025",
-      "Flexi-payment Plan Available"
-    ],
-    nearbyLandmarks: [
-      { name: "Sri Ramachandra Hospital", distance: "1.2 km" },
-      { name: "DLF Cybercity", distance: "2.5 km" },
-      { name: "Porur Junction & Lake", distance: "1.0 km" },
-      { name: "PSBB Millennium School", distance: "1.8 km" }
-    ],
-    specs: {
-      structure: "RCC Framed Structure",
-      flooring: "Vitrified Flooring throughout",
-      kitchen: "Granite Platform with Stainless Steel Sink",
-      electrical: "Modular Switches with Copper Cabling",
-      plumbing: "Parryware Sanitary Fittings"
-    }
-  },
-  {
-    id: "shunmuga-crest-adyar",
-    category: "apartment",
-    title: "Shunmuga Crest Adyar",
-    tagline: "Exclusive Ultra-Luxury 3 BHK Residences in Adyar",
-    flatNo: "AD-701",
-    price: "₹ 2.40 Cr",
-    priceNumeric: 24000000,
-    priceDisplay: "₹ 2.40 Cr onwards",
-    location: "Adyar",
-    city: "Chennai",
-    address: "Kasturba Nagar 3rd Cross Street, Adyar, Chennai - 600020",
-    facing: "East",
-    bedrooms: 3,
-    bathrooms: 3,
-    area: 2150,
-    floor: "7th of 8 Floors",
-    propertyType: "3 BHK Flat",
-    possessionStatus: "Ready to Move",
-    reraId: "TN/01/Building/0612/2023",
-    featured: false,
-    heroImage: "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1200&q=80",
-    images: [
-      "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1600566753376-12c8ab7fb75b?auto=format&fit=crop&w=1200&q=80"
-    ],
-    description: "Shunmuga Crest Adyar represents elite residential living in one of Chennai's most sought-after neighborhood avenues. Enjoy tranquil tree-lined surroundings, private balconies, and proximity to Adyar Eco Park and the beach.",
-    amenities: [
-      "Multi-tier Access Control Security",
-      "Rooftop Infinity Deck",
-      "Clubhouse & Indoor Lounge",
-      "EV Charging Stations",
-      "Full Generator Power Backup",
-      "Video Door Phone",
-      "Covered Stilt Parking"
-    ],
-    keyHighlights: [
-      "Located in Quiet Kasturba Nagar, Adyar",
-      "Walkable Distance to Adyar Signal & Eco Park",
-      "Low Density Signature Residence",
-      "CMDA Approved with Premium Specifications"
-    ],
-    nearbyLandmarks: [
-      { name: "Adyar Eco Park", distance: "500 meters" },
-      { name: "Elliot's Beach (Besant Nagar)", distance: "1.8 km" },
-      { name: "Fortis Malar Hospital", distance: "1.0 km" },
-      { name: "Theosophical Society", distance: "1.2 km" }
-    ],
-    specs: {
-      structure: "RCC Framework with Solid Block Masonry",
-      flooring: "Italian Marble in Living & Dining, Wooden Flooring in Bedrooms",
-      kitchen: "Customized German Modular Kitchen",
-      electrical: "Schneider Glass Touch Switches",
-      plumbing: "Grohe & Villeroy & Boch Sanitaryware"
-    }
-  },
-  {
-    id: "shunmuga-breeze-tambaram",
-    category: "apartment",
-    title: "Shunmuga Breeze Tambaram",
-    tagline: "Budget-Friendly Modern 2 BHK & 3 BHK Apartments",
-    flatNo: "TB-201",
-    price: "₹ 52 Lakhs",
-    priceNumeric: 5200000,
-    priceDisplay: "₹ 52 Lakhs onwards",
-    location: "Tambaram",
-    city: "Chennai",
-    address: "GST Road, Tambaram West, Chennai - 600045",
-    facing: "North",
-    bedrooms: 2,
-    bathrooms: 2,
-    area: 980,
-    floor: "2nd of 4 Floors",
-    propertyType: "2 BHK Flat",
-    possessionStatus: "Ready to Move",
-    reraId: "TN/01/Building/0720/2023",
-    featured: false,
-    heroImage: "https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?auto=format&fit=crop&w=1200&q=80",
-    images: [
-      "https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?auto=format&fit=crop&w=1200&q=80"
-    ],
-    description: "Shunmuga Breeze Tambaram offers ideal, affordable living with top connectivity via GST Road and Tambaram Railway Junction. Ideal for first-time home buyers seeking quality construction at a smart price point.",
-    amenities: [
-      "24/7 Security Guard",
-      "Children's Play Area",
-      "Covered Two Wheeler & Car Parking",
-      "CCTV Surveillance",
-      "Water Purification Plant",
-      "Automatic Lift"
-    ],
-    keyHighlights: [
-      "Near Tambaram Railway Station & Bus Terminus",
-      "Easy Access to Chennai International Airport",
-      "Zero Maintenance Charge Guarantee for 1st Year",
-      "Pre-approved Loans by SBI, HDFC & ICICI"
-    ],
-    nearbyLandmarks: [
-      { name: "Tambaram Railway Station", distance: "1.2 km" },
-      { name: "Madras Christian College (MCC)", distance: "1.5 km" },
-      { name: "Chennai Airport", distance: "7.5 km" },
-      { name: "MEPZ Special Economic Zone", distance: "2.0 km" }
-    ],
-    specs: {
-      structure: "RCC Frame Structure",
-      flooring: "Vitrified Tiles (600x600mm)",
-      kitchen: "Granite Slab with SS Sink",
-      electrical: "Modular Wiring and Switches",
-      plumbing: "Parryware Quality Fittings"
-    }
-  }
+
 ];
 
 export const locationsList = [
@@ -468,7 +251,7 @@ export const locationsList = [
   "Anna Nagar",
   "OMR",
   "Velachery",
-  "T. Nagar",
+  "Tambaram",
   "Porur",
   "Adyar",
   "ECR",
@@ -489,6 +272,29 @@ export const priceRangesList = [
   { label: "₹ 1 Cr - ₹ 1.8 Cr", min: 10000000, max: 18000000 },
   { label: "Above ₹ 1.8 Cr", min: 18000000, max: Infinity }
 ];
+
+// Property sale status helpers (supports explicit `status` field or `possessionStatus`)
+export const propertyStatusOptions = [
+  { value: "active", label: "Active" },
+  { value: "sold", label: "Sold" }
+];
+
+export const getPropertySaleStatus = (property) => {
+  const normalized = (property?.status || property?.availabilityStatus || property?.possessionStatus || "")
+    .toString()
+    .trim()
+    .toLowerCase();
+
+  if (normalized === "sold" || normalized === "sold out") {
+    return "sold";
+  }
+  return "active";
+};
+
+export const matchesSaleStatus = (property, selectedStatus = "active") => {
+  const target = (selectedStatus || "active").toString().trim().toLowerCase();
+  return getPropertySaleStatus(property) === target;
+};
 
 // Separated property category collections (no dummy/fake listings added)
 export const apartmentsData = propertiesData.filter((p) => p.category === "apartment");

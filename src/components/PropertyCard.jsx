@@ -1,6 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { MapPin, BedDouble, Bath, Maximize2, Compass, Hash, ArrowRight, ShieldCheck } from 'lucide-react';
+import { getPropertySaleStatus } from '../data/properties';
 
 export default function PropertyCard({ property, onQuickEnquire }) {
   const {
@@ -25,6 +26,8 @@ export default function PropertyCard({ property, onQuickEnquire }) {
   } = property;
 
   const isPlot = category === 'plot';
+  const isSold = getPropertySaleStatus(property) === 'sold';
+  const badgeLabel = isSold ? 'Sold' : possessionStatus;
   const unitBadge = isPlot ? (plotNo || propertyType) : flatNo;
   const detailPath = isPlot ? `/plots/${id}` : `/apartments/${id}`;
   const displayArea = isPlot ? (plotArea || area) : area;
@@ -47,13 +50,15 @@ export default function PropertyCard({ property, onQuickEnquire }) {
         {/* Status Badge */}
         <div className="absolute top-4 left-4 z-10 flex items-center space-x-2">
           <span className={`px-3 py-1 text-xs font-extrabold uppercase tracking-wider rounded-full shadow-md backdrop-blur-md ${
-            possessionStatus === 'Ready to Move'
+            isSold
+              ? 'bg-rose-600/90 text-white'
+              : possessionStatus === 'Ready to Move'
               ? 'bg-emerald-600/90 text-white'
               : possessionStatus === 'New Launch'
               ? 'bg-purple-600/90 text-white'
               : 'bg-amber-600/90 text-white'
           }`}>
-            {possessionStatus}
+            {badgeLabel}
           </span>
           <span className="px-2.5 py-1 text-xs font-semibold bg-slate-900/80 text-white rounded-full backdrop-blur-md">
             {propertyType}

@@ -1,6 +1,6 @@
 import React from 'react';
 import { Building2, ShieldCheck, Award, Users, HeartHandshake, CheckCircle2, Star, Quote } from 'lucide-react';
-import { companyInfo, teamData, testimonialsData } from '../data/company';
+import { companyInfo, testimonialsData } from '../data/company';
 import StatsSection from '../components/StatsSection';
 import CTASection from '../components/CTASection';
 import SEOHead from '../components/SEOHead';
@@ -91,34 +91,6 @@ export default function About({ onOpenEnquiry }) {
                 <div className="text-xs font-bold">Families Living Comfortably</div>
                 <div className="text-[10px] text-slate-400">Across 50+ Completed Projects</div>
               </div>
-            </div>
-          </div>
-
-          {/* Leadership Team */}
-          <div className="space-y-10">
-            <div className="text-center max-w-2xl mx-auto space-y-2">
-              <h2 className="text-3xl font-extrabold text-slate-900">Our Leadership Team</h2>
-              <p className="text-slate-600 text-sm">
-                Meet the visionary civil engineers, architects, and customer success leaders driving SHUNMUGA PROMOTERS.
-              </p>
-            </div>
-
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-              {teamData.map((member, idx) => (
-                <div key={idx} className="bg-white rounded-3xl p-6 border border-slate-200/80 shadow-md hover:shadow-xl transition-all space-y-4 text-center">
-                  <div className="w-32 h-32 mx-auto rounded-full overflow-hidden border-4 border-amber-500/20 shadow-inner">
-                    <img src={member.image} alt={member.name} className="w-full h-full object-cover" />
-                  </div>
-                  <div>
-                    <h3 className="text-lg font-bold text-slate-900">{member.name}</h3>
-                    <p className="text-xs font-bold text-amber-600">{member.role}</p>
-                    <p className="text-[11px] text-slate-400 font-semibold">{member.experience}</p>
-                  </div>
-                  <p className="text-xs text-slate-600 leading-relaxed italic">
-                    "{member.bio}"
-                  </p>
-                </div>
-              ))}
             </div>
           </div>
 

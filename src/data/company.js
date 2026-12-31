@@ -73,30 +73,6 @@ export const testimonialsData = [
   }
 ];
 
-export const teamData = [
-  {
-    name: "Er. V. Vetrivel",
-    role: "Founder & Managing Director",
-    experience: "22+ Years Real Estate & Civil Engineering",
-    bio: "Visionary leader with a passion for architectural excellence and customer satisfaction across Tamil Nadu.",
-    image: "https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=400&q=80"
-  },
-  {
-    name: "Anand Narayan",
-    role: "Chief Architect & Project Head",
-    experience: "16+ Years Architectural Design",
-    bio: "Pioneering sustainable urban layouts, Vaastu-compliant modern aesthetics, and smart home integration.",
-    image: "https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=400&q=80"
-  },
-  {
-    name: "Priya Seshadri",
-    role: "Head of Customer Relations",
-    experience: "12+ Years Client Success & Banking Liaison",
-    bio: "Dedicated to providing transparent documentation, smooth loan assistance, and exemplary post-handover service.",
-    image: "https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=400&q=80"
-  }
-];
-
 export const faqsData = [
   {
     question: "Are all SHUNMUGA PROMOTERS properties CMDA & RERA registered?",

@@ -1,14 +1,18 @@
 import React, { useState, useMemo, useEffect } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { Search, Filter, SlidersHorizontal, RotateCcw, Building, MapPin, IndianRupee, BedDouble } from 'lucide-react';
-import { propertiesData, locationsList, propertyTypesList, priceRangesList } from '../data/properties';
+import { propertiesData, locationsList, propertyTypesList, priceRangesList, matchesSaleStatus } from '../data/properties';
 import PropertyGrid from '../components/PropertyGrid';
+import PropertyStatusTabs from '../components/PropertyStatusTabs';
 import SEOHead from '../components/SEOHead';
 
 export default function Properties({ onOpenEnquiry }) {
   const [searchParams, setSearchParams] = useSearchParams();
 
   // Filter States
+  const [selectedStatus, setSelectedStatus] = useState(() =>
+    searchParams.get('status')?.toLowerCase() === 'sold' ? 'sold' : 'active'
+  );
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedLocation, setSelectedLocation] = useState(searchParams.get('location') || 'All Locations');
   const [selectedType, setSelectedType] = useState(
@@ -23,14 +27,39 @@ export default function Properties({ onOpenEnquiry }) {
     const loc = searchParams.get('location');
     const type = searchParams.get('propertyType') || searchParams.get('type');
     const pr = searchParams.get('priceRange');
+    const st = searchParams.get('status')?.toLowerCase();
+    setSelectedStatus(st === 'sold' ? 'sold' : 'active');
     if (loc) setSelectedLocation(loc);
     if (type) setSelectedType(type);
     if (pr) setPriceRangeIdx(Number(pr));
   }, [searchParams]);
 
+  const handleSelectStatus = (status) => {
+    const nextStatus = status === 'sold' ? 'sold' : 'active';
+    setSelectedStatus(nextStatus);
+    const nextParams = new URLSearchParams(searchParams);
+    if (nextStatus === 'active') {
+      nextParams.delete('status');
+    } else {
+      nextParams.set('status', nextStatus);
+    }
+    setSearchParams(nextParams, { replace: true });
+  };
+
+  const activeCount = useMemo(
+    () => propertiesData.filter((property) => matchesSaleStatus(property, 'active')).length,
+    []
+  );
+  const soldCount = useMemo(
+    () => propertiesData.filter((property) => matchesSaleStatus(property, 'sold')).length,
+    []
+  );
+
   // Filtered & Sorted Properties computation
   const filteredProperties = useMemo(() => {
     return propertiesData.filter((property) => {
+      if (!matchesSaleStatus(property, selectedStatus)) return false;
+
       // Text Search
       if (searchQuery.trim()) {
         const query = searchQuery.toLowerCase();
@@ -69,9 +98,10 @@ export default function Properties({ onOpenEnquiry }) {
       if (sortBy === 'area-high') return b.area - a.area;
       return (b.featured ? 1 : 0) - (a.featured ? 1 : 0);
     });
-  }, [searchQuery, selectedLocation, selectedType, priceRangeIdx, selectedBedrooms, sortBy]);
+  }, [selectedStatus, searchQuery, selectedLocation, selectedType, priceRangeIdx, selectedBedrooms, sortBy]);
 
   const handleReset = () => {
+    setSelectedStatus('active');
     setSearchQuery('');
     setSelectedLocation('All Locations');
     setSelectedType('All Types');
@@ -81,7 +111,13 @@ export default function Properties({ onOpenEnquiry }) {
     setSearchParams({});
   };
 
-  const isFiltered = searchQuery || selectedLocation !== 'All Locations' || selectedType !== 'All Types' || priceRangeIdx !== 0 || selectedBedrooms !== 'Any';
+  const isFiltered =
+    selectedStatus !== 'active' ||
+    searchQuery ||
+    selectedLocation !== 'All Locations' ||
+    selectedType !== 'All Types' ||
+    priceRangeIdx !== 0 ||
+    selectedBedrooms !== 'Any';
 
   return (
     <>
@@ -109,6 +145,14 @@ export default function Properties({ onOpenEnquiry }) {
           {/* Filter Bar Controls */}
           <div className="bg-white rounded-3xl p-6 shadow-md border border-slate-200/80 mb-8 space-y-6">
             
+            {/* Active / Sold Status Toggle */}
+            <PropertyStatusTabs
+              value={selectedStatus}
+              onChange={handleSelectStatus}
+              activeCount={activeCount}
+              soldCount={soldCount}
+            />
+
             {/* Top Row: Search Input & Sort Dropdown */}
             <div className="flex flex-col md:flex-row items-stretch md:items-center justify-between gap-4">
               
@@ -221,7 +265,7 @@ export default function Properties({ onOpenEnquiry }) {
             {/* Active Filters Pill Bar & Results Count */}
             <div className="flex flex-wrap items-center justify-between gap-3 pt-2 text-xs">
               <div className="text-slate-600 font-medium">
-                Showing <span className="font-extrabold text-slate-900">{filteredProperties.length}</span> properties found
+                Showing <span className="font-extrabold text-slate-900">{filteredProperties.length}</span> {selectedStatus} {filteredProperties.length === 1 ? 'property' : 'properties'} found
               </div>
 
               {isFiltered && (
@@ -242,6 +286,12 @@ export default function Properties({ onOpenEnquiry }) {
             properties={filteredProperties}
             onQuickEnquire={onOpenEnquiry}
             onResetFilters={handleReset}
+            emptyTitle={selectedStatus === 'sold' ? 'No Sold Properties Found' : 'No Properties Found'}
+            emptyMessage={
+              selectedStatus === 'sold'
+                ? 'No properties found in the Sold category matching your current filters. Switch to Active to view available properties.'
+                : "We couldn't find any SHUNMUGA PROMOTERS listings matching your search filters. Try adjusting your location, price, or property preferences."
+            }
           />
 
         </div>
