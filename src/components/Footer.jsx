@@ -22,7 +22,7 @@ export default function Footer() {
                 <Building2 className="w-6 h-6" />
               </div>
               <span className="text-2xl font-extrabold tracking-tight text-white">
-                SHUNMUGA <span className="text-amber-500">PROMOTERS</span>
+                SHANMUGA <span className="text-amber-500">PROMOTERS</span>
               </span>
             </div>
             <p className="text-sm text-slate-400 leading-relaxed">
@@ -82,7 +82,7 @@ export default function Footer() {
                 <Link to="/apartments" className="hover:text-amber-400 transition-colors">Apartments</Link>
               </li>
               <li>
-                <Link to="/about" className="hover:text-amber-400 transition-colors">About SHUNMUGA PROMOTERS</Link>
+                <Link to="/about" className="hover:text-amber-400 transition-colors">About SHANMUGA PROMOTERS</Link>
               </li>
               <li>
                 <Link to="/contact" className="hover:text-amber-400 transition-colors">Contact Us & Site Visit</Link>
@@ -108,32 +108,32 @@ export default function Footer() {
             <ul className="space-y-2.5 text-sm">
               <li>
                 <Link to="/apartments?location=Anna+Nagar" className="hover:text-amber-400 transition-colors flex items-center space-x-1.5">
-                  <span>Anna Nagar West & East</span>
+                  <span>Chengalpattu – Pulipakkam</span>
                 </Link>
               </li>
               <li>
                 <Link to="/apartments?location=OMR" className="hover:text-amber-400 transition-colors flex items-center space-x-1.5">
-                  <span>OMR IT Corridor & Perungudi</span>
+                  <span>Thiruporur</span>
                 </Link>
               </li>
               <li>
                 <Link to="/apartments?location=Velachery" className="hover:text-amber-400 transition-colors flex items-center space-x-1.5">
-                  <span>Velachery Bypass</span>
+                  <span>Avadi – Vellanur</span>
                 </Link>
               </li>
               <li>
                 <Link to="/apartments?location=T.+Nagar" className="hover:text-amber-400 transition-colors flex items-center space-x-1.5">
-                  <span>T. Nagar Central</span>
+                  <span>Medavakkam</span>
                 </Link>
               </li>
               <li>
                 <Link to="/apartments?location=Adyar" className="hover:text-amber-400 transition-colors flex items-center space-x-1.5">
-                  <span>Adyar & ECR Coast</span>
+                  <span>Sithalapakkam</span>
                 </Link>
               </li>
               <li>
                 <Link to="/apartments?location=Porur" className="hover:text-amber-400 transition-colors flex items-center space-x-1.5">
-                  <span>Porur & Mount Poonamallee</span>
+                  <span>Valasaravakkame</span>
                 </Link>
               </li>
             </ul>
@@ -172,7 +172,7 @@ export default function Footer() {
         <div className="pt-8 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-500 space-y-4 sm:space-y-0">
           <div className="flex items-center space-x-2">
             <ShieldCheck className="w-4 h-4 text-emerald-500" />
-            <span>© {new Date().getFullYear()} SHUNMUGA PROMOTERS. All Rights Reserved. RERA Registered Builder.</span>
+            <span>© {new Date().getFullYear()} SHANMUGA PROMOTERS. All Rights Reserved. RERA Registered Builder.</span>
           </div>
 
           <div className="flex flex-wrap items-center justify-center gap-4 sm:gap-6">

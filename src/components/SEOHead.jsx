@@ -3,7 +3,7 @@ import { useEffect } from 'react';
 export default function SEOHead({ title, description }) {
   useEffect(() => {
     if (title) {
-      document.title = `${title} | SHUNMUGA PROMOTERS`;
+      document.title = `${title} | SHANMUGA PROMOTERS`;
     }
     if (description) {
       const metaDescription = document.querySelector('meta[name="description"]');

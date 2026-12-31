@@ -163,15 +163,15 @@ export default function Apartments({ onOpenEnquiry }) {
       : 'Apartment Enquiry';
   const whatsappMessage = encodeURIComponent(
     selectedLocation !== 'All Locations'
-      ? `Hello SHUNMUGA PROMOTERS team, I would like to enquire about upcoming apartments in ${selectedLocation}.`
-      : 'Hello SHUNMUGA PROMOTERS team, I would like to enquire about available apartments.'
+      ? `Hello SHANMUGA PROMOTERS team, I would like to enquire about upcoming apartments in ${selectedLocation}.`
+      : 'Hello SHANMUGA PROMOTERS team, I would like to enquire about available apartments.'
   );
 
   return (
     <>
       <SEOHead
         title="Apartments & Flats in Chennai"
-        description="Browse available 2 BHK, 3 BHK, and 4 BHK luxury apartments from SHUNMUGA PROMOTERS across Anna Nagar, Velachery, OMR, and prime locations in Chennai."
+        description="Browse available 2 BHK, 3 BHK, and 4 BHK luxury apartments from SHANMUGA PROMOTERS across Anna Nagar, Velachery, OMR, and prime locations in Chennai."
       />
 
       <div className="pt-24 pb-20 bg-slate-50 min-h-screen">
@@ -180,7 +180,7 @@ export default function Apartments({ onOpenEnquiry }) {
           {/* Header Banner */}
           <div className="mb-8 space-y-2">
             <span className="px-3 py-1 rounded-md text-xs font-bold uppercase tracking-widest bg-amber-100 text-amber-800 inline-block">
-              SHUNMUGA PROMOTERS • Apartments
+              SHANMUGA PROMOTERS • Apartments
             </span>
             <h1 className="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
               Apartments in <span className="text-amber-600">Chennai</span>

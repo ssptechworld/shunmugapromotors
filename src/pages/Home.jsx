@@ -39,7 +39,7 @@ export default function Home({ onOpenEnquiry }) {
     <>
       <SEOHead
         title="Find Your Perfect Home in Chennai"
-        description="SHUNMUGA PROMOTERS offers ultra-luxury and affordable 2 BHK, 3 BHK & 4 BHK apartments and residential plots in Anna Nagar, Velachery, OMR, and T. Nagar Chennai."
+        description="SHANMUGA PROMOTERS offers ultra-luxury and affordable 2 BHK, 3 BHK & 4 BHK apartments and residential plots in Anna Nagar, Velachery, OMR, and T. Nagar Chennai."
       />
 
       {/* Hero Section */}

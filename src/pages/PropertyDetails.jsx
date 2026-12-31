@@ -45,7 +45,7 @@ export default function PropertyDetails({ onOpenEnquiry, expectedCategory }) {
     return (
       <div className="pt-32 pb-20 max-w-xl mx-auto px-4 text-center space-y-4">
         <h2 className="text-2xl font-bold text-slate-900">{notFoundTitle}</h2>
-        <p className="text-slate-600">The requested SHUNMUGA PROMOTERS listing could not be found or has been updated.</p>
+        <p className="text-slate-600">The requested SHANMUGA PROMOTERS listing could not be found or has been updated.</p>
         <Link to={fallbackPath} className="inline-block px-6 py-2.5 bg-amber-600 text-white font-bold rounded-xl">
           {fallbackLabel}
         </Link>
@@ -107,7 +107,7 @@ export default function PropertyDetails({ onOpenEnquiry, expectedCategory }) {
 
   const whatsappNumber = companyInfo.whatsapp.replace(/[^0-9]/g, '');
   const whatsappMessage = encodeURIComponent(
-    `Hello SHUNMUGA PROMOTERS team, I am interested in inquiring about ${title} (${unitLabel}: ${unitNumber}, Location: ${location}, Price: ${priceDisplay}). Please send more details.`
+    `Hello SHANMUGA PROMOTERS team, I am interested in inquiring about ${title} (${unitLabel}: ${unitNumber}, Location: ${location}, Price: ${priceDisplay}). Please send more details.`
   );
 
   return (
@@ -412,7 +412,7 @@ export default function PropertyDetails({ onOpenEnquiry, expectedCategory }) {
                 {/* Header CTA */}
                 <div className="space-y-1 text-center">
                   <h3 className="text-xl font-extrabold text-slate-900">Interested in {unitNumber}?</h3>
-                  <p className="text-xs text-slate-500">Contact SHUNMUGA PROMOTERS Chennai Team</p>
+                  <p className="text-xs text-slate-500">Contact SHANMUGA PROMOTERS Chennai Team</p>
                 </div>
 
                 {/* Instant Action CTA Buttons */}
@@ -501,7 +501,7 @@ export default function PropertyDetails({ onOpenEnquiry, expectedCategory }) {
                 <div className="p-4 bg-slate-50 rounded-2xl border border-slate-100 text-center space-y-1">
                   <span className="text-[11px] font-bold text-slate-700 flex items-center justify-center space-x-1">
                     <ShieldCheck className="w-3.5 h-3.5 text-amber-600" />
-                    <span>SHUNMUGA PROMOTERS Promise</span>
+                    <span>SHANMUGA PROMOTERS Promise</span>
                   </span>
                   <p className="text-[10px] text-slate-500">
                     No booking fees. Direct builder pricing.

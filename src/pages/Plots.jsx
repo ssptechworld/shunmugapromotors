@@ -150,15 +150,15 @@ export default function Plots({ onOpenEnquiry }) {
       : 'Plot Enquiry';
   const whatsappMessage = encodeURIComponent(
     selectedLocation !== 'All Locations'
-      ? `Hello SHUNMUGA PROMOTERS team, I would like to enquire about upcoming plots in ${selectedLocation}.`
-      : 'Hello SHUNMUGA PROMOTERS team, I would like to enquire about available residential plots.'
+      ? `Hello SHANMUGA PROMOTERS team, I would like to enquire about upcoming plots in ${selectedLocation}.`
+      : 'Hello SHANMUGA PROMOTERS team, I would like to enquire about available residential plots.'
   );
 
   return (
     <>
       <SEOHead
         title="Residential Plots & Land in Chennai"
-        description="Browse residential plots and land listings from SHUNMUGA PROMOTERS across Chennai. Filter by location, budget, and plot size."
+        description="Browse residential plots and land listings from SHANMUGA PROMOTERS across Chennai. Filter by location, budget, and plot size."
       />
 
       <div className="pt-24 pb-20 bg-slate-50 min-h-screen">
@@ -167,13 +167,13 @@ export default function Plots({ onOpenEnquiry }) {
           {/* Header Banner */}
           <div className="mb-8 space-y-2">
             <span className="px-3 py-1 rounded-md text-xs font-bold uppercase tracking-widest bg-amber-100 text-amber-800 inline-block">
-              SHUNMUGA PROMOTERS • Plots
+              SHANMUGA PROMOTERS • Plots
             </span>
             <h1 className="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
               Plots in <span className="text-amber-600">Chennai</span>
             </h1>
             <p className="text-sm text-slate-600 max-w-2xl">
-              Explore plot and land properties from SHUNMUGA PROMOTERS. Check plot size, approval details, pricing, and location before booking a site visit.
+              Explore plot and land properties from SHANMUGA PROMOTERS. Check plot size, approval details, pricing, and location before booking a site visit.
             </p>
           </div>
 

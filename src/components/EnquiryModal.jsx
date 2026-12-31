@@ -40,7 +40,7 @@ export default function EnquiryModal({ isOpen, onClose, propertyTitle = '' }) {
             </div>
             <div>
               <h3 className="font-bold text-slate-900 text-lg">Quick Enquiry</h3>
-              <p className="text-xs text-slate-500">SHUNMUGA PROMOTERS Chennai</p>
+              <p className="text-xs text-slate-500">SHANMUGA PROMOTERS Chennai</p>
             </div>
           </div>
           <button

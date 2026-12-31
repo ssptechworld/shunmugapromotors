@@ -11,7 +11,7 @@ export default function TermsAndConditions() {
     <>
       <SEOHead
         title="Terms and Conditions"
-        description="Read the Terms and Conditions for using the SHUNMUGA PROMOTERS website, browsing plots and apartments, submitting enquiries, and scheduling site visits."
+        description="Read the Terms and Conditions for using the SHANMUGA PROMOTERS website, browsing plots and apartments, submitting enquiries, and scheduling site visits."
       />
 
       <div className="pt-24 pb-20 bg-slate-50 min-h-screen">

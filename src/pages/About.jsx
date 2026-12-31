@@ -10,7 +10,7 @@ export default function About({ onOpenEnquiry }) {
     <>
       <SEOHead
         title="About Us"
-        description="Learn about SHUNMUGA PROMOTERS - Chennai's trusted real estate developer with 15+ years of delivering luxury flats, quality construction, and transparent pricing."
+        description="Learn about SHANMUGA PROMOTERS - Chennai's trusted real estate developer with 15+ years of delivering luxury flats, quality construction, and transparent pricing."
       />
 
       <div className="pt-24 pb-20 bg-slate-50">
@@ -31,7 +31,7 @@ export default function About({ onOpenEnquiry }) {
               Building Homes with <span className="text-amber-500">Trust & Pride</span>
             </h1>
             <p className="text-slate-300 text-base leading-relaxed">
-              Since {companyInfo.establishedYear}, SHUNMUGA PROMOTERS has been redefining urban living in Chennai by crafting high-quality, architecturally distinctive residential flats and apartments.
+              Since {companyInfo.establishedYear}, SHANMUGA PROMOTERS has been redefining urban living in Chennai by crafting high-quality, architecturally distinctive residential flats and apartments.
             </p>
           </div>
         </section>
@@ -48,7 +48,7 @@ export default function About({ onOpenEnquiry }) {
                 Crafting Signature Landmarks across Chennai's Prime Neighborhoods
               </h2>
               <p className="text-slate-600 text-sm leading-relaxed">
-                SHUNMUGA PROMOTERS was founded with a singular commitment: to deliver world-class homes with uncompromising quality, 100% legal clarity, and on-time completion across Chennai, Tamil Nadu.
+                SHANMUGA PROMOTERS was founded with a singular commitment: to deliver world-class homes with uncompromising quality, 100% legal clarity, and on-time completion across Chennai, Tamil Nadu.
               </p>
               <p className="text-slate-600 text-sm leading-relaxed">
                 From luxury 4 BHK penthouses along the East Coast Road to smart 2 BHK apartments in OMR and executive residences in Anna Nagar, every project reflects thoughtful architectural planning, Vaastu compliance, and Grade-A construction standards.
@@ -82,7 +82,7 @@ export default function About({ onOpenEnquiry }) {
               <div className="aspect-[4/3] rounded-3xl overflow-hidden shadow-2xl bg-slate-200 border-4 border-white">
                 <img
                   src="https://images.unsplash.com/photo-1600585154526-990dced4db0d?auto=format&fit=crop&w=1200&q=80"
-                  alt="SHUNMUGA PROMOTERS Building"
+                  alt="SHANMUGA PROMOTERS Building"
                   className="w-full h-full object-cover"
                 />
               </div>

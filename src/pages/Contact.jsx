@@ -25,14 +25,14 @@ export default function Contact() {
 
   const whatsappNumber = companyInfo.whatsapp.replace(/[^0-9]/g, '');
   const whatsappMessage = encodeURIComponent(
-    `Hello SHUNMUGA PROMOTERS Chennai, I would like to schedule a site visit / inquire about properties.`
+    `Hello SHANMUGA PROMOTERS Chennai, I would like to schedule a site visit / inquire about properties.`
   );
 
   return (
     <>
       <SEOHead
         title="Contact Us & Site Visit"
-        description="Get in touch with SHUNMUGA PROMOTERS Chennai corporate office. Schedule a free site visit or speak with our property experts."
+        description="Get in touch with SHANMUGA PROMOTERS Chennai corporate office. Schedule a free site visit or speak with our property experts."
       />
 
       <div className="pt-24 pb-20 bg-slate-50 min-h-screen">
@@ -44,7 +44,7 @@ export default function Contact() {
               We're Here to Help
             </span>
             <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight">
-              Contact <span className="text-amber-500">SHUNMUGA PROMOTERS</span>
+              Contact <span className="text-amber-500">SHANMUGA PROMOTERS</span>
             </h1>
             <p className="text-slate-300 text-sm sm:text-base">
               Visit our Chennai office, schedule a free site visit with complimentary cab pickup, or talk directly with our property managers.
@@ -273,7 +273,7 @@ export default function Contact() {
 
             <div className="aspect-[16/7] rounded-2xl overflow-hidden bg-slate-100 border border-slate-200">
               <iframe
-                title="SHUNMUGA PROMOTERS Office Map"
+                title="SHANMUGA PROMOTERS Office Map"
                 className="w-full h-full border-0"
                 src={`https://maps.google.com/maps?q=${encodeURIComponent(companyInfo.address)}&t=&z=15&ie=UTF8&iwloc=&output=embed`}
                 loading="lazy"

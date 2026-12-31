@@ -11,7 +11,7 @@ export default function PrivacyPolicy() {
     <>
       <SEOHead
         title="Privacy Policy"
-        description="Read the Privacy Policy of SHUNMUGA PROMOTERS to understand how customer information, enquiries, and contact details are collected, used, and protected."
+        description="Read the Privacy Policy of SHANMUGA PROMOTERS to understand how customer information, enquiries, and contact details are collected, used, and protected."
       />
 
       <div className="pt-24 pb-20 bg-slate-50 min-h-screen">

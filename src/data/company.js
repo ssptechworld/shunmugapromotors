@@ -1,5 +1,5 @@
 export const companyInfo = {
-  name: "SHUNMUGA PROMOTERS",
+  name: "SHANMUGA PROMOTERS",
   tagline: "Building Dream Homes across Chennai with Trust & Distinction",
   establishedYear: 2009,
   address: "31, Thulukanathamman Koil St, Pallikaranai, Chennai, Tamil Nadu 600100, India",
@@ -18,7 +18,7 @@ export const companyInfo = {
 
 export const statsData = [
   { label: "Properties Delivered", value: "50+", description: "Landmark residential projects across Chennai" },
-  { label: "Happy Customers", value: "1,450+", description: "Delighted families living in SHUNMUGA PROMOTERS homes" },
+  { label: "Happy Customers", value: "1,450+", description: "Delighted families living in SHANMUGA PROMOTERS homes" },
   { label: "Years of Experience", value: "15+", description: "Building excellence with uncompromised quality" },
   { label: "Prime Locations", value: "12+", description: "Strategic neighborhoods in Chennai" }
 ];
@@ -26,7 +26,7 @@ export const statsData = [
 export const valuesData = [
   {
     title: "Prime Locations",
-    description: "Every SHUNMUGA PROMOTERS property is strategically chosen near metro corridors, IT hubs, reputed schools, and premier healthcare facilities.",
+    description: "Every SHANMUGA PROMOTERS property is strategically chosen near metro corridors, IT hubs, reputed schools, and premier healthcare facilities.",
     icon: "MapPin"
   },
   {
@@ -52,7 +52,7 @@ export const testimonialsData = [
     name: "Dr. K. Sundaram & Family",
     role: "Resident, Shunmuga Signature Heights (Anna Nagar)",
     rating: 5,
-    quote: "Buying our 3 BHK flat with SHUNMUGA PROMOTERS was the best decision. The construction quality is top-notch, and the team handed over the keys exactly on the promised RERA date without any price escalation.",
+    quote: "Buying our 3 BHK flat with SHANMUGA PROMOTERS was the best decision. The construction quality is top-notch, and the team handed over the keys exactly on the promised RERA date without any price escalation.",
     avatar: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=200&q=80"
   },
   {
@@ -68,14 +68,14 @@ export const testimonialsData = [
     name: "Meenakshi Ramachandran",
     role: "Property Owner, Shunmuga Royal Palms (T. Nagar)",
     rating: 5,
-    quote: "SHUNMUGA PROMOTERS stands out for their absolute transparency and legal clarity. Their sales team guided us smoothly through bank home loan processing and registration. Highly recommended!",
+    quote: "SHANMUGA PROMOTERS stands out for their absolute transparency and legal clarity. Their sales team guided us smoothly through bank home loan processing and registration. Highly recommended!",
     avatar: "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=200&q=80"
   }
 ];
 
 export const faqsData = [
   {
-    question: "Are all SHUNMUGA PROMOTERS properties CMDA & RERA registered?",
+    question: "Are all SHANMUGA PROMOTERS properties CMDA & RERA registered?",
     answer: "Yes, 100% of our residential developments in Chennai carry official CMDA / DTCP approvals and possess valid RERA registration numbers."
   },
   {
@@ -92,6 +92,6 @@ export const faqsData = [
   },
   {
     question: "What maintenance support is provided post-handover?",
-    answer: "SHUNMUGA PROMOTERS provides a 1-year comprehensive defect liability warranty and dedicated property facility management support during handovers."
+    answer: "SHANMUGA PROMOTERS provides a 1-year comprehensive defect liability warranty and dedicated property facility management support during handovers."
   }
 ];

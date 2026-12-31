@@ -132,7 +132,7 @@ export default function Properties({ onOpenEnquiry }) {
           {/* Header Banner */}
           <div className="mb-8 space-y-2">
             <span className="px-3 py-1 rounded-md text-xs font-bold uppercase tracking-widest bg-amber-100 text-amber-800 inline-block">
-              SHUNMUGA PROMOTERS Listings
+              SHANMUGA PROMOTERS Listings
             </span>
             <h1 className="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
               Properties in <span className="text-amber-600">Chennai</span>
@@ -290,7 +290,7 @@ export default function Properties({ onOpenEnquiry }) {
             emptyMessage={
               selectedStatus === 'sold'
                 ? 'No properties found in the Sold category matching your current filters. Switch to Active to view available properties.'
-                : "We couldn't find any SHUNMUGA PROMOTERS listings matching your search filters. Try adjusting your location, price, or property preferences."
+                : "We couldn't find any SHANMUGA PROMOTERS listings matching your search filters. Try adjusting your location, price, or property preferences."
             }
           />
 

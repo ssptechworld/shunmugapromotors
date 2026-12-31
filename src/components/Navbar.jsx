@@ -56,7 +56,7 @@ export default function Navbar({ onOpenEnquiry }) {
               </div>
               <div className="flex flex-col">
                 <span className="text-xl sm:text-2xl font-extrabold tracking-tight text-slate-900 leading-none">
-                  SHUNMUGA <span className="text-amber-600">PROMOTERS</span>
+                  SHANMUGA <span className="text-amber-600">PROMOTERS</span>
                 </span>
                 <span className="text-[10px] tracking-widest uppercase font-semibold text-slate-500 mt-0.5">
                   Real estate consultants
@@ -136,7 +136,7 @@ export default function Navbar({ onOpenEnquiry }) {
                   <div className="flex items-center justify-center w-8 h-8 rounded-lg bg-amber-600 text-white">
                     <Building2 className="w-5 h-5" />
                   </div>
-                  <span className="font-extrabold text-slate-900 text-lg">SHUNMUGA PROMOTERS</span>
+                  <span className="font-extrabold text-slate-900 text-lg">SHANMUGA PROMOTERS</span>
                 </div>
                 <button
                   onClick={() => setIsMobileMenuOpen(false)}

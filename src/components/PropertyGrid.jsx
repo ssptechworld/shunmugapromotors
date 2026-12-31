@@ -7,7 +7,7 @@ export default function PropertyGrid({
   onQuickEnquire,
   onResetFilters,
   emptyTitle = 'No Properties Found',
-  emptyMessage = "We couldn't find any SHUNMUGA PROMOTERS listings matching your search filters. Try adjusting your location, price, or property preferences."
+  emptyMessage = "We couldn't find any SHANMUGA PROMOTERS listings matching your search filters. Try adjusting your location, price, or property preferences."
 }) {
   if (!properties || properties.length === 0) {
     return (

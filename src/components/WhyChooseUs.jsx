@@ -17,10 +17,10 @@ export default function WhyChooseUs() {
         {/* Section Header */}
         <div className="text-center max-w-3xl mx-auto mb-16 space-y-3">
           <span className="px-4 py-1.5 rounded-full text-xs font-extrabold uppercase tracking-widest bg-amber-100 text-amber-800 inline-block">
-            The SHUNMUGA PROMOTERS Assurance
+            The SHANMUGA PROMOTERS Assurance
           </span>
           <h2 className="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
-            Why Choose <span className="text-amber-600">SHUNMUGA PROMOTERS</span>?
+            Why Choose <span className="text-amber-600">SHANMUGA PROMOTERS</span>?
           </h2>
           <p className="text-slate-600 text-base leading-relaxed">
             Over 15 years of delivering architectural perfection, transparent documentation, and trusted living spaces across Chennai.
